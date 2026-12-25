@@ -26,21 +26,47 @@ document.querySelectorAll("#nav a").forEach(link => {
   });
 });
 
-// Automatically select service when customer clicks Enquire
-document.querySelectorAll("[data-service]").forEach(button => {
-  button.addEventListener("click", () => {
-    const service = button.dataset.service;
-    const serviceSelect = document.querySelector('[name="services"]');
+// Carry the selected occasion or price-list service into the enquiry form.
+const serviceSelect = document.querySelector('[name="services"]');
+const eventSelect = document.querySelector('[name="type"]');
+const enquiryContext = document.getElementById("enquiry-context");
+const eventTypes = {
+  "Wedding Catering": "Wedding",
+  "Reception": "Reception",
+  "Engagement": "Engagement",
+  "Birthday Party": "Birthday Party",
+  "Family Function": "Family Function",
+  "Corporate Event": "Corporate Event"
+};
 
-    if (serviceSelect) {
-      const matchingOption = [...serviceSelect.options].find(option =>
-        option.text.toLowerCase().includes(service.toLowerCase())
-      );
+function selectService(value) {
+  serviceSelect.querySelectorAll("[data-enquiry-option]").forEach(option => option.remove());
+  const existing = [...serviceSelect.options].find(option => option.value === value);
+  if (existing) {
+    serviceSelect.value = value;
+  } else {
+    const option = new Option(value, value, true, true);
+    option.dataset.enquiryOption = "true";
+    serviceSelect.add(option);
+  }
+}
 
-      if (matchingOption) {
-        serviceSelect.value = matchingOption.value;
-      }
+document.querySelectorAll("[data-service]").forEach(control => {
+  control.addEventListener("click", event => {
+    event.preventDefault();
+    const service = control.dataset.service;
+    const eventType = eventTypes[service];
+    if (eventType) {
+      eventSelect.value = eventType;
+      selectService("Catering");
+    } else {
+      selectService(service);
     }
+    enquiryContext.textContent = "Enquiring about " + service;
+    enquiryContext.hidden = false;
+    location.hash = "booking";
+    document.getElementById("booking").scrollIntoView();
+    document.getElementById("booking-title").focus({ preventScroll: true });
   });
 });
 
