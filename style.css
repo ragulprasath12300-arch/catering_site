@@ -85,35 +85,17 @@ nav a:hover { color: var(--orange); }
 }
 
 .hero {
-  min-height: 650px;
-  display: flex;
+  min-height: 580px;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
   align-items: center;
-  position: relative;
-  padding: 90px 8%;
-  color: white;
-  overflow: hidden;
-  background: var(--purple);
+  gap: clamp(32px, 6vw, 100px);
+  padding: 60px 8%;
+  color: var(--dark);
+  background: linear-gradient(115deg, #fff 55%, #fff8ed);
 }
 
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, #180b1bea 0%, #180b1bc4 55%, #180b1b44),
-    url('https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1800&q=90') center/cover;
-  animation: zoom 18s infinite alternate;
-}
-
-@keyframes zoom {
-  from { transform: scale(1); }
-  to { transform: scale(1.08); }
-}
-
-.hero-content {
-  max-width: 740px;
-  position: relative;
-  z-index: 2;
-}
+.hero-content { max-width: 740px; }
 
 .tag {
   color: var(--orange);
@@ -122,7 +104,7 @@ nav a:hover { color: var(--orange); }
   font-weight: 800;
 }
 
-.hero .tag { color: #ffc36e; }
+.hero .tag { color: var(--purple); }
 
 h1, h2, h3 {
   font-family: 'Playfair Display', serif;
@@ -139,7 +121,7 @@ em { color: var(--orange); font-style: normal; }
 
 .hero p {
   max-width: 560px;
-  color: #eee5e4;
+  color: #615954;
   font-size: 16px;
 }
 
@@ -173,18 +155,19 @@ em { color: var(--orange); font-style: normal; }
 .white {
   background: white;
   color: var(--purple);
+  border: 1px solid #e1d5e4;
 }
 
 .location { font-size: 13px !important; }
 
 .hero-logo {
-  position: absolute;
-  right: 7%;
-  bottom: 8%;
-  width: 190px;
-  border-radius: 50%;
-  box-shadow: 0 10px 40px #0005;
-  z-index: 2;
+  width: min(100%, 500px);
+  aspect-ratio: 1;
+  object-fit: contain;
+  justify-self: center;
+  border-radius: 18px;
+  background: #050606;
+  box-shadow: 0 18px 45px #35104425;
 }
 
 .intro {
@@ -502,7 +485,7 @@ footer p { color: #ccc; font-size: 13px; margin-top: 8px; }
     box-shadow: 0 10px 20px #0001;
   }
   nav.show { display: flex; }
-  .hero-logo { width: 130px; right: 5%; }
+  .hero { padding: 50px 6%; gap: 30px; }
   .cards { grid-template-columns: repeat(2, 1fr); }
   .about { gap: 35px; }
 }
@@ -511,9 +494,9 @@ footer p { color: #ccc; font-size: 13px; margin-top: 8px; }
   .header { padding: 8px 5%; }
   .brand img { width: 52px; height: 52px; }
   .brand b { font-size: 16px; }
-  .hero { min-height: 620px; padding: 70px 7%; }
-  .hero h1 { font-size: 46px; }
-  .hero-logo { width: 90px; bottom: 5%; }
+  .hero { min-height: auto; grid-template-columns: 1fr; padding: 30px 7% 45px; gap: 25px; }
+  .hero h1 { font-size: clamp(38px, 10vw, 46px); }
+  .hero-logo { width: min(100%, 360px); grid-row: 1; }
   .section { padding: 65px 6%; }
   .about, .booking { grid-template-columns: 1fr; }
   .about h2, .booking h2 { font-size: 36px; }
@@ -524,4 +507,37 @@ footer p { color: #ccc; font-size: 13px; margin-top: 8px; }
   .gallery-grid { grid-template-columns: 1fr; }
   .gallery-grid img { height: 250px; }
   form { padding: 23px; }
+}
+
+.photo-credits {
+  margin: 28px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.photo-credits summary { cursor: pointer; color: var(--purple); font-weight: 700; }
+.photo-credits ul { padding-left: 20px; margin-top: 10px; }
+.photo-credits a { text-decoration: underline; text-underline-offset: 2px; }
+.card img { height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
+.banner img, footer img { border-radius: 10px; object-fit: contain; }
+.banner img { background: #050606; }
+nav a:focus-visible, .btn:focus-visible, .menu:focus-visible, .card a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+section[id] { scroll-margin-top: 85px; }
+@media (min-width: 701px) and (max-width: 850px) {
+  .hero { min-height: auto; }
+  .hero h1 { font-size: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+nav .navbtn:hover, nav .navbtn:focus-visible {
+  color: white;
+  background: #bd4d0c;
+}
+@media (max-width: 1000px) {
+  nav { max-height: calc(100dvh - 85px); overflow-y: auto; }
 }

@@ -3,13 +3,26 @@ const WHATSAPP_NUMBER = "919626105262";
 const menu = document.getElementById("menu");
 const nav = document.getElementById("nav");
 
+function setMenuOpen(open) {
+  nav.classList.toggle("show", open);
+  menu.setAttribute("aria-expanded", String(open));
+  menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+}
+
 menu.addEventListener("click", () => {
-  nav.classList.toggle("show");
+  setMenuOpen(!nav.classList.contains("show"));
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && nav.classList.contains("show")) {
+    setMenuOpen(false);
+    menu.focus();
+  }
 });
 
 document.querySelectorAll("#nav a").forEach(link => {
   link.addEventListener("click", () => {
-    nav.classList.remove("show");
+    setMenuOpen(false);
   });
 });
 

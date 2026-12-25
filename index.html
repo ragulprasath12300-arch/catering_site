@@ -8,16 +8,17 @@
   <title>Muthu Lakshmi Catering Service & Events</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="header">
   <a class="brand" href="#home">
-    <img src="assets/ml-circular-logo.jpg" alt="Muthu Lakshmi original logo">
+    <img src="assets/ml-brand-logo.webp" alt="Muthu Lakshmi original logo">
     <span><b>Muthu Lakshmi</b><small>Catering Service & Events</small></span>
   </a>
-  <button class="menu" id="menu">☰</button>
+  <button class="menu" id="menu" type="button" aria-label="Open navigation" aria-controls="nav" aria-expanded="false">☰</button>
   <nav id="nav">
     <a href="#home">Home</a>
     <a href="#about">About</a>
@@ -32,7 +33,6 @@
 
 <main>
 <section class="hero" id="home">
-  <div class="hero-bg"></div>
   <div class="hero-content">
     <span class="tag">MUTHU LAKSHMI CATERING SERVICE & EVENTS</span>
     <h1>Making Every Celebration <em>Delicious</em> & Memorable.</h1>
@@ -43,7 +43,7 @@
     </div>
     <p class="location">📍 G.S.D. Nagar, Ammayarkuppam – 631301</p>
   </div>
-  <img class="hero-logo" src="assets/ml-events-logo.jpg" alt="Original ML Events logo">
+  <img class="hero-logo" src="assets/ml-events-hero.webp" alt="ML Events chef logo">
 </section>
 
 <section class="intro">
@@ -54,7 +54,7 @@
 
 <section class="section about" id="about">
   <div class="about-image">
-    <img src="assets/tamil-promo-banner.jpg" alt="Original Muthu Lakshmi Tamil promotional banner">
+    <img src="assets/tamil-promo-banner.jpeg" alt="Original Muthu Lakshmi Tamil promotional banner">
   </div>
   <div>
     <span class="tag">ABOUT OUR BUSINESS</span>
@@ -79,34 +79,46 @@
   </div>
   <div class="cards">
     <article class="card">
-      <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="Wedding celebration">
+      <img src="assets/occasion-1.webp" alt="Traditional South Indian wedding feast served on banana leaves" loading="lazy" width="800" height="500">
       <div><h3>Wedding Catering</h3><p>Catering enquiries for wedding celebrations.</p><a href="#booking" data-service="Wedding Catering">Enquire Now ↗</a></div>
     </article>
     <article class="card">
-      <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80" alt="Reception arrangement">
+      <img src="assets/occasion-2.webp" alt="South Indian dishes and accompaniments set out for serving" loading="lazy" width="800" height="500">
       <div><h3>Reception</h3><p>Food service for your special reception.</p><a href="#booking" data-service="Reception">Enquire Now ↗</a></div>
     </article>
     <article class="card">
-      <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=800&q=80" alt="Engagement celebration">
+      <img src="assets/occasion-3.webp" alt="South Indian breakfast served on a banana leaf with chutneys" loading="lazy" width="800" height="500">
       <div><h3>Engagement</h3><p>Make your engagement celebration special.</p><a href="#booking" data-service="Engagement">Enquire Now ↗</a></div>
     </article>
     <article class="card">
-      <img src="https://images.unsplash.com/photo-1530103862676-de8c9de85b5e?auto=format&fit=crop&w=800&q=80" alt="Birthday party">
+      <img src="assets/occasion-4.webp" alt="Tamil Nadu non-vegetarian meal with rice, fish and accompaniments" loading="lazy" width="800" height="500">
       <div><h3>Birthday Parties</h3><p>Catering enquiries for birthday events.</p><a href="#booking" data-service="Birthday Party">Enquire Now ↗</a></div>
     </article>
     <article class="card">
-      <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=800&q=80" alt="Buffet catering">
+      <img src="assets/occasion-5.webp" alt="Traditional Tamil sweets and snacks for Deepavali" loading="lazy" width="800" height="500">
       <div><h3>Family Functions</h3><p>Traditional family function catering.</p><a href="#booking" data-service="Family Function">Enquire Now ↗</a></div>
     </article>
     <article class="card">
-      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80" alt="Food arrangement">
+      <img src="assets/occasion-6.webp" alt="Chef cooking a Mysore masala dosa at a hot griddle" loading="lazy" width="800" height="500">
       <div><h3>Corporate Events</h3><p>Catering enquiries for corporate events.</p><a href="#booking" data-service="Corporate Event">Enquire Now ↗</a></div>
     </article>
   </div>
+  <details class="photo-credits">
+    <summary>Photo credits and licenses</summary>
+    <p>Illustrative South Indian food photographs. They do not depict events catered by this business.</p>
+    <ul>
+      <li><a href="https://commons.wikimedia.org/wiki/File:South_Indian_wedding_Feast.JPG">South Indian wedding Feast.JPG</a> — Rajeshkumaraswamy · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> (resized and converted to WebP)</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Sadya_Vibhavangal_Ready_to_Serve_133918.jpg">Sadya Vibhavangal Ready to Serve 133918.jpg</a> — Rameshng · <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> (resized and converted to WebP)</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:South-Indian_Breakfast.jpg">South-Indian Breakfast.jpg</a> — Trigarima · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> (resized and converted to WebP)</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Tamil_Nadu_Non-Vegetarian_Meals.png">Tamil Nadu Non-Vegetarian Meals.png</a> — KARTY JazZ · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> (resized and converted to WebP)</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Diwali_Sweets_and_Snacks.png">Diwali Sweets and Snacks.png</a> — Gopinath · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> (resized and converted to WebP)</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Chef_cooking_Mysore_masala_dosa_in_Mysuru,_July_2013.jpg">Chef cooking Mysore masala dosa in Mysuru, July 2013.jpg</a> — Sunnya343 · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> (resized and converted to WebP)</li>
+    </ul>
+  </details>
 </section>
 
 <section class="banner">
-  <img src="assets/ml-events-logo.jpg" alt="Muthu Lakshmi Events original logo">
+  <img src="assets/ml-events-hero.webp" alt="Muthu Lakshmi Events original logo">
   <div>
     <span class="tag">MORE THAN CATERING</span>
     <h2>Everything for your <em>Special Event.</em></h2>
@@ -167,9 +179,7 @@
   <p class="note">Please confirm the final rate, quantity and availability directly before booking.</p>
   <div class="original-price">
     <h3>Original Business Price List</h3>
-    <a href="assets/original-price-list.jpg" target="_blank">
-      <img src="assets/original-price-list.jpg" alt="Original supplied price list">
-    </a>
+    <p>The original price-list image is currently unavailable. The rates are listed in the table above.</p>
   </div>
 </section>
 
@@ -179,10 +189,10 @@
     <h2>Our Original <em>Business Images</em></h2>
   </div>
   <div class="gallery-grid">
-    <a href="assets/tamil-promo-banner.jpg" target="_blank"><img src="assets/tamil-promo-banner.jpg" alt="Tamil promotional banner"></a>
-    <a href="assets/ml-circular-logo.jpg" target="_blank"><img src="assets/ml-circular-logo.jpg" alt="Circular catering logo"></a>
-    <a href="assets/ml-events-logo.jpg" target="_blank"><img src="assets/ml-events-logo.jpg" alt="ML Events logo"></a>
-    <a href="assets/group-logo-reference.jpg" target="_blank"><img src="assets/group-logo-reference.jpg" alt="Original group logo"></a>
+    <a href="assets/tamil-promo-banner.jpeg" target="_blank" rel="noopener noreferrer"><img src="assets/tamil-promo-banner.jpeg" alt="Tamil promotional banner"></a>
+    <a href="assets/ml-brand-logo.webp" target="_blank" rel="noopener noreferrer"><img src="assets/ml-brand-logo.webp" alt="Circular catering logo"></a>
+    <a href="assets/ml-events-hero.webp" target="_blank" rel="noopener noreferrer"><img src="assets/ml-events-hero.webp" alt="ML Events logo"></a>
+    <a href="assets/group-logo-reference.jpeg" target="_blank" rel="noopener noreferrer"><img src="assets/group-logo-reference.jpeg" alt="Original group logo"></a>
   </div>
 </section>
 
@@ -250,13 +260,13 @@
 </main>
 
 <footer>
-  <img src="assets/ml-circular-logo.jpg" alt="Muthu Lakshmi original logo">
+  <img src="assets/ml-brand-logo.webp" alt="Muthu Lakshmi original logo">
   <h3>Muthu Lakshmi Catering Service & Events</h3>
   <p>Ammayarkuppam, Tamil Nadu – 631301</p>
   <p>© 2026 Muthu Lakshmi Catering Service & Events</p>
 </footer>
 
-<a class="whatsapp" href="https://wa.me/919626105262" target="_blank" aria-label="WhatsApp">☏</a>
+<a class="whatsapp" href="https://wa.me/919626105262" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">☏</a>
 
 <script src="script.js"></script>
 </body>
