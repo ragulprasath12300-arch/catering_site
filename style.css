@@ -351,27 +351,6 @@ td button {
   border-radius: 8px;
 }
 
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-.gallery-grid a {
-  overflow: hidden;
-  border-radius: 12px;
-  background: var(--cream);
-}
-
-.gallery-grid img {
-  width: 100%;
-  height: 300px;
-  object-fit: contain;
-  transition: .4s;
-}
-
-.gallery-grid a:hover img { transform: scale(1.04); }
-
 .booking {
   padding: 90px 8%;
   background: var(--purple);
@@ -504,8 +483,6 @@ footer p { color: #ccc; font-size: 13px; margin-top: 8px; }
   .banner { flex-direction: column; text-align: center; gap: 25px; }
   .banner img { width: 160px; }
   .banner h2 { font-size: 34px; }
-  .gallery-grid { grid-template-columns: 1fr; }
-  .gallery-grid img { height: 250px; }
   form { padding: 23px; }
 }
 
@@ -551,4 +528,56 @@ nav .navbtn:hover, nav .navbtn:focus-visible {
   border-radius: 4px;
   font-size: 14px;
   font-weight: 700;
+}
+
+.owner {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 70px);
+  padding: 60px max(7%, calc((100% - 1000px) / 2));
+  background: var(--cream);
+  border-top: 1px solid #f1e3d4;
+}
+.owner-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 24%;
+  border-radius: 16px;
+  box-shadow: 0 14px 35px #35104424;
+}
+.owner h2 {
+  font-size: clamp(32px, 4vw, 48px);
+  color: var(--purple);
+  margin: 10px 0;
+}
+.owner-details p { color: var(--muted); }
+.owner-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.owner-contacts a {
+  border: 1px solid #e7c9b4;
+  background: white;
+  border-radius: 24px;
+  padding: 9px 16px;
+  color: var(--purple);
+  font-weight: 700;
+}
+.owner-contacts a:hover, .owner-contacts a:focus-visible {
+  background: var(--purple);
+  color: white;
+}
+@media (max-width: 700px) {
+  .owner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    padding: 45px 6%;
+  }
+  .owner-photo { width: min(100%, 280px); }
+  .owner-contacts { justify-content: center; }
 }
